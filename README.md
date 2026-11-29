@@ -70,10 +70,6 @@ Conducted using Python and SQL in the `app/` and `sql/` directories. We extracte
 ### 📅 Concurrency Control in Action
 *The Python CLI catching the `ExclusionViolation` when a user attempts to double-book a room, proving the database protects itself.*
 
-<div align="center">
-  <img src="docs/visualizations/double_booking_error.png" alt="Concurrency Test" width="800"/>
-</div>
-
 ---
 
 ## 📈 Business Intelligence & EDA Charts
@@ -83,31 +79,31 @@ Using our massive Kaggle dataset, we ran Exploratory Data Analysis (EDA) with Pa
 ### Total Revenue by Hotel Property
 *Diani Ocean Suites leads revenue generation at $43,060, followed by Maasai Mara Safari Lodge ($36,000), Mombasa Beach Resort ($33,175), and Nairobi City Hotel ($22,338).*
 <div align="center">
-  <img src="docs/visualizations/revenue_by_property.png" alt="Total Revenue by Hotel Property" width="700"/>
+  <img src="docs/visualizations/revenue_by_property.jpg" alt="Total Revenue by Hotel Property" width="700"/>
 </div>
 
 ### Revenue Distribution by Room Type
 *Private Safari Villas and Royal Penthouses yield the highest median revenue per booking, while Standard Garden View and Deluxe Ocean View provide steady baseline volume.*
 <div align="center">
-  <img src="docs/visualizations/revenue_by_room_type.png" alt="Revenue Distribution by Room Type" width="700"/>
+  <img src="docs/visualizations/revenue_by_room_type.jpg" alt="Revenue Distribution by Room Type" width="700"/>
 </div>
 
 ### Seasonal Revenue Trends by Month
 *Revenue peaks sharply during the Q4 holiday season (November–December) alongside a secondary spring peak in March–April.*
 <div align="center">
-  <img src="docs/visualizations/seasonal_trends.png" alt="Seasonal Revenue Trends by Month" width="700"/>
+  <img src="docs/visualizations/seasonal_trends.jpg" alt="Seasonal Revenue Trends by Month" width="700"/>
 </div>
 
 ### Average Length of Stay by VIP Tier
 *Diamond-tier guests record the longest average stay at ~8 days, nearly doubling the ~4-day average of Standard and Silver guests.*
 <div align="center">
-  <img src="docs/visualizations/vip_length_of_stay.png" alt="Average Length of Stay by VIP Tier" width="700"/>
+  <img src="docs/visualizations/vip_length_of_stay.jpg" alt="Average Length of Stay by VIP Tier" width="700"/>
 </div>
 
 ### Reservation Status Breakdown
 *63.6% of reservations are completed and 27.3% remain confirmed, maintaining a low combined cancellation and no-show rate of 9.0%.*
 <div align="center">
-  <img src="docs/visualizations/booking_status.png" alt="Reservation Status Breakdown" width="500"/>
+  <img src="docs/visualizations/booking_status.jpg" alt="Reservation Status Breakdown" width="500"/>
 </div>
 
 ---
