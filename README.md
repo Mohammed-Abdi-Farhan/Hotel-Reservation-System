@@ -79,33 +79,32 @@ Using our massive Kaggle dataset, we ran Exploratory Data Analysis (EDA) with Pa
 ### Total Revenue by Hotel Property
 *Diani Ocean Suites leads revenue generation at $43,060, followed by Maasai Mara Safari Lodge ($36,000), Mombasa Beach Resort ($33,175), and Nairobi City Hotel ($22,338).*
 <div align="center">
-  <img src="docs/visualizations/revenue_by_property.jpg" alt="Total Revenue by Hotel Property" width="700"/>
+  <img src="docs/visualization/revenue_by_property.jpg" alt="Total Revenue by Hotel Property" width="700"/>
 </div>
 
 ### Revenue Distribution by Room Type
 *Private Safari Villas and Royal Penthouses yield the highest median revenue per booking, while Standard Garden View and Deluxe Ocean View provide steady baseline volume.*
 <div align="center">
-  <img src="docs/visualizations/revenue_by_room_type.jpg" alt="Revenue Distribution by Room Type" width="700"/>
+  <img src="docs/visualization/revenue_by_room_type.jpg" alt="Revenue Distribution by Room Type" width="700"/>
 </div>
 
 ### Seasonal Revenue Trends by Month
 *Revenue peaks sharply during the Q4 holiday season (November–December) alongside a secondary spring peak in March–April.*
 <div align="center">
-  <img src="docs/visualizations/seasonal_trends.jpg" alt="Seasonal Revenue Trends by Month" width="700"/>
+  <img src="docs/visualization/seasonal_trends.jpg" alt="Seasonal Revenue Trends by Month" width="700"/>
 </div>
 
 ### Average Length of Stay by VIP Tier
 *Diamond-tier guests record the longest average stay at ~8 days, nearly doubling the ~4-day average of Standard and Silver guests.*
 <div align="center">
-  <img src="docs/visualizations/vip_length_of_stay.jpg" alt="Average Length of Stay by VIP Tier" width="700"/>
+  <img src="docs/visualization/vip_length_of_stay.jpg" alt="Average Length of Stay by VIP Tier" width="700"/>
 </div>
 
 ### Reservation Status Breakdown
 *63.6% of reservations are completed and 27.3% remain confirmed, maintaining a low combined cancellation and no-show rate of 9.0%.*
 <div align="center">
-  <img src="docs/visualizations/booking_status.jpg" alt="Reservation Status Breakdown" width="500"/>
+  <img src="docs/visualization/booking_status.jpg" alt="Reservation Status Breakdown" width="500"/>
 </div>
-
 ---
 
 ## 🔍 Key Insights & Engineering Decisions
