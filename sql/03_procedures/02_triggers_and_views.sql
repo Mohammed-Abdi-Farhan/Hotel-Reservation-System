@@ -1,4 +1,4 @@
--- Implements automated auditing and simplified reporting.
+-- Implements automated auditing and simplified reporting Sql.
 
 
 -- 1. TRIGGER FUNCTION: Automated Audit Logging
