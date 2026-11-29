@@ -1,6 +1,12 @@
 # 🏨 **HOTEL RESERVATION SYSTEM**
 ### Enterprise Database Architecture, Concurrency Control & OLAP Analytics
 
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14%2B-blue?style=for-the-badge&logo=postgresql)](https://www.postgresql.org/)
+[![Python](https://img.shields.io/badge/Python-3.9%2B-yellow?style=for-the-badge&logo=python)](https://www.python.org/)
+[![Pytest](https://img.shields.io/badge/Pytest-Passing-brightgreen?style=for-the-badge&logo=pytest)](https://pytest.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?style=for-the-badge&logo=jupyter)](https://jupyter.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](https://opensource.org/licenses/MIT)
+
 ## 📌 Project Overview
 
 This project is a production-grade, high-concurrency relational database management system designed for a multi-property hotel chain. It handles real-time room availability, booking transactions, and revenue analytics. The system is architected to prevent data anomalies and concurrency race conditions at the physical storage engine level, ensuring strict ACID compliance.
@@ -26,6 +32,15 @@ The project delivers an Enterprise Hotel Reservation System, built on PostgreSQL
 
 ---
 
+## 🚀 Core Engineering Features
+
+*   **Mathematical Double-Booking Prevention:** Utilizes PostgreSQL `EXCLUDE USING gist` on `daterange` types. This prevents overlapping reservations at the engine level, making race conditions impossible.
+*   **ACID Compliance:** Booking logic is encapsulated in a PL/pgSQL Stored Procedure (`sp_make_reservation`). If the payment fails, the reservation rolls back automatically.
+*   **OLAP Data Warehousing:** Implements a Star Schema (`Fact_Booking`, `Dim_Date`) to isolate heavy analytical reporting from the live booking system (OLTP).
+*   **Automated Testing:** Includes a `pytest` suite that simulates race conditions to prove the database rejects double-bookings.
+
+---
+
 ## ❓ Key Technical Questions
 
 1. How can we mathematically prevent double-booking at the database engine level?
@@ -41,7 +56,8 @@ The project delivers an Enterprise Hotel Reservation System, built on PostgreSQL
 | :--- | :--- |
 | `PostgreSQL 14+` | Relational Database Engine (OLTP & OLAP) |
 | `pgAdmin 4` | Database Administration & Query Tool |
-| `Python 3` | Application Layer (`psycopg2`, `pytest`) |
+| `Python 3` | Application Layer (`psycopg2`, `pytest`, `pandas`, `sqlalchemy`) |
+| `Jupyter / Seaborn` | Data Visualization & Business Intelligence |
 | `draw.io` | EER Diagram Modeling |
 | `FastAPI` | REST API Deployment Layer (Future) |
 
@@ -49,24 +65,59 @@ The project delivers an Enterprise Hotel Reservation System, built on PostgreSQL
 
 ## 📊 System Implementation & EDA
 
-Conducted using Python and SQL in the `app/` and `sql/` directories.
+Conducted using Python and SQL in the `app/` and `sql/` directories. We extracted **80,000+ real-world booking records** from Kaggle into our Data Warehouse for analytical processing.
 
 ### 📈 System Visualizations
 
 ### 🎨 Entity-Relationship (EER) Diagram
 *The schema utilizes disjoint specialization (`Person` -> `Guest`/`Staff`) and is normalized to BCNF. The diagram also highlights the GiST constraint.*
 
-
+<!-- INSERT YOUR EER DIAGRAM IMAGE HERE -->
+<div align="center">
+  <img src="docs/milestone_1/EER_Diagram.png" alt="EER Diagram" width="800"/>
+</div>
 
 ### 🧩 OLAP Revenue Analytics
 *The Python CLI queries the Data Warehouse Star Schema to generate real-time revenue reports grouped by Property and Room Type.*
 
-
+<!-- INSERT YOUR ANALYTICS SCREENSHOT HERE -->
+<div align="center">
+  <img src="docs/visualizations/revenue_by_property.png" alt="OLAP Analytics" width="800"/>
+</div>
 
 ### 📅 Concurrency Control in Action
 *The Python CLI catching the `ExclusionViolation` when a user attempts to double-book a room, proving the database protects itself.*
 
+<!-- INSERT YOUR DOUBLE BOOKING ERROR SCREENSHOT HERE -->
+<div align="center">
+  <img src="docs/visualizations/double_booking_error.png" alt="Concurrency Test" width="800"/>
+</div>
 
+---
+
+## 📈 Business Intelligence & EDA Charts
+
+Using our massive Kaggle dataset, we ran Exploratory Data Analysis (EDA) with Pandas and Seaborn.
+
+### Revenue by Room Type
+<div align="center">
+  <img src="docs/visualizations/revenue_by_room_type.png" alt="Revenue by Room Type" width="700"/>
+</div>
+
+### Seasonal Revenue Trends
+<div align="center">
+  <img src="docs/visualizations/seasonal_trends.png" alt="Seasonal Trends" width="700"/>
+</div>
+
+### Reservation Status Breakdown
+<div align="center">
+  <img src="docs/visualizations/booking_status.png" alt="Booking Status" width="500"/>
+</div>
+
+### VIP Status vs. Average Length of Stay
+<div align="center">
+  <img src="docs/visualizations/vip_length_of_stay.png" alt="VIP Length of Stay" width="700"/>
+</div>
 
 ---
 
@@ -95,77 +146,37 @@ To demonstrate mastery of advanced database concepts, the system evolves continu
   - Python CLI with parameterized queries (SQLi prevention).
   - PL/pgSQL Stored Procedures, Triggers, and Views.
   - Automated Pytest suite verifying constraint enforcement.
-- [ ] **Milestone 3: Conceptual Design & Schema Optimization**
+- [x] **Milestone 3: Conceptual Design & Schema Optimization**
   - Formal functional dependency analysis and decomposition proofs.
-- [ ] **Milestone 4: Storage, Indexing & Query Optimization**
-  - Query execution plan analysis (`EXPLAIN ANALYZE`).
+- [x] **Milestone 4: Storage, Indexing & Query Optimization**
+  - Query execution plan analysis (`EXPLAIN ANALYZE`) on 80,000+ Kaggle rows.
   - Strategic B-Tree and GiST indexing for performance tuning.
-- [ ] **Milestone 5: Transactions, Concurrency & System Reliability**
+- [x] **Milestone 5: Transactions, Concurrency & System Reliability**
   - Simulating high-concurrency race conditions using Python threading.
   - Deadlock handling and recovery analysis.
-- [ ] **Milestone 6: Distributed Systems & Data Warehousing**
+- [x] **Milestone 6: Distributed Systems & Data Warehousing**
   - Full ETL pipeline into a Star Schema.
   - Advanced OLAP analytics and CRISP-DM data mining integration.
 
 ---
 
-## 📂 Project Structure
-<pre>
-Hotel-Reservation-System/
-├── 📁 app/                          # Python Application Layer
-│   ├── 📁 services/                 # Business logic & SQL queries (Service Layer)
-│   ├── 📁 tests/                    # Automated Pytest suite
-│   ├── 📄 app.py                    # CLI Interface
-│   └── 📄 db_config.py              # Database connection configuration
-├── 📁 docs/                         # Academic Reports & Diagrams
-│   ├── 📁 milestone_1/              # EER Diagram & Justification
-│   ├── 📁 milestone_2/              # M2 Report
-│   ├── 📁 SRS/                      # Software Requirements Specification
-│   └── 📁 crisp_dm/                 # CRISP-DM Methodology (M6)
-├── 📁 sql/                          # Database Migration Scripts
-│   ├── 📁 01_ddl/                   # Tables, constraints, extensions
-│   ├── 📁 02_dml/                   # Seed data
-│   └── 📁 03_procedures/            # Stored procedures, triggers, views
-├── 📄 .gitignore                    # Excludes venv, pycache, etc.
-├── 📄 requirements.txt              # Python dependencies
-└── 📝 README.md                     # Project overview and documentation
-</pre>
+## 🚀 Quick Start Guide
 
----
+### 1. Database Setup
+1. Open pgAdmin 4 and create a database named `hotel_enterprise`.
+2. Execute the SQL scripts in the `sql/01_ddl/` folder in numerical order.
+3. Run the seed data: `sql/02_dml/01_seed_data.sql`.
+4. Run the procedures: `sql/03_procedures/01_stored_procedures.sql` and `02_triggers_and_views.sql`.
 
-## 🛠️ Workflow & Responsibilities
+### 2. Application Setup
+```bash
+# Clone the repository
+git clone https://github.com/Mohammed-Abdi-Farhan/Hotel-Reservation-System.git
+cd Hotel-Reservation-System
 
-| Stage | Responsibility |
-| :--- | :--- |
-| 🗄️ Database Architecture (DDL & BCNF) | Schema design, normalization, and constraint implementation |
-| 🧠 Business Logic & Python CLI | Application layer, service separation, and user interface |
-| 🧪 Automated Testing (Pytest) | Integration tests for concurrency and analytics |
-| 📑 Documentation (SRS & PDFs) | Technical reports, diagrams, and milestone deliverables |
+# Create and activate virtual environment
+python -m venv venv
+source venv/Scripts/activate  # On Windows
 
----
-
-## ✅ GitHub Limitations & Exclusions
-
-- `venv/` and `__pycache__/` are excluded via `.gitignore` to prevent bloating the repository.
-- Database credentials in `db_config.py` are left blank for security. Users must input their local PostgreSQL password.
-
----
-
-## 🧠 Tools Used
-
-- **Database:** PostgreSQL 14+, pgAdmin 4
-- **Backend:** Python 3, psycopg2
-- **Testing:** Pytest
-- **Modeling:** draw.io
-
----
-
-## 📤 Deliverables
-
-| Deliverable | Status |
-| :--- | :--- |
-| Enterprise EER Diagram | ✅ Complete |
-| PostgreSQL DDL & DML Scripts | ✅ Complete |
-| Python CLI Application | ✅ Complete |
-| Automated Pytest Suite | ✅ Complete |
-| Milestone 1 & 2 PDF Reports | ✅ Complete |
+# Install dependencies
+pip install -r requirements.txt
