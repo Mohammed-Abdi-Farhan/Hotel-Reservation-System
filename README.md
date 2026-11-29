@@ -34,10 +34,10 @@ The project delivers an Enterprise Hotel Reservation System, built on PostgreSQL
 
 ## 🚀 Core Engineering Features
 
-*   **Mathematical Double-Booking Prevention:** Utilizes PostgreSQL `EXCLUDE USING gist` on `daterange` types. This prevents overlapping reservations at the engine level, making race conditions impossible.
-*   **ACID Compliance:** Booking logic is encapsulated in a PL/pgSQL Stored Procedure (`sp_make_reservation`). If the payment fails, the reservation rolls back automatically.
-*   **OLAP Data Warehousing:** Implements a Star Schema (`Fact_Booking`, `Dim_Date`) to isolate heavy analytical reporting from the live booking system (OLTP).
-*   **Automated Testing:** Includes a `pytest` suite that simulates race conditions to prove the database rejects double-bookings.
+-   **Mathematical Double-Booking Prevention:** Utilizes PostgreSQL `EXCLUDE USING gist` on `daterange` types. This prevents overlapping reservations at the engine level, making race conditions impossible.
+-   **ACID Compliance:** Booking logic is encapsulated in a PL/pgSQL Stored Procedure (`sp_make_reservation`). If the payment fails, the reservation rolls back automatically.
+-   **OLAP Data Warehousing:** Implements a Star Schema (`Fact_Booking`, `Dim_Date`) to isolate heavy analytical reporting from the live booking system (OLTP).
+-   **Automated Testing:** Includes a `pytest` suite that simulates race conditions to prove the database rejects double-bookings.
 
 ---
 
@@ -67,28 +67,9 @@ The project delivers an Enterprise Hotel Reservation System, built on PostgreSQL
 
 Conducted using Python and SQL in the `app/` and `sql/` directories. We extracted **80,000+ real-world booking records** from Kaggle into our Data Warehouse for analytical processing.
 
-### 📈 System Visualizations
-
-### 🎨 Entity-Relationship (EER) Diagram
-*The schema utilizes disjoint specialization (`Person` -> `Guest`/`Staff`) and is normalized to BCNF. The diagram also highlights the GiST constraint.*
-
-<!-- INSERT YOUR EER DIAGRAM IMAGE HERE -->
-<div align="center">
-  <img src="docs/milestone_1/EER_Diagram.png" alt="EER Diagram" width="800"/>
-</div>
-
-### 🧩 OLAP Revenue Analytics
-*The Python CLI queries the Data Warehouse Star Schema to generate real-time revenue reports grouped by Property and Room Type.*
-
-<!-- INSERT YOUR ANALYTICS SCREENSHOT HERE -->
-<div align="center">
-  <img src="docs/visualizations/revenue_by_property.png" alt="OLAP Analytics" width="800"/>
-</div>
-
 ### 📅 Concurrency Control in Action
 *The Python CLI catching the `ExclusionViolation` when a user attempts to double-book a room, proving the database protects itself.*
 
-<!-- INSERT YOUR DOUBLE BOOKING ERROR SCREENSHOT HERE -->
 <div align="center">
   <img src="docs/visualizations/double_booking_error.png" alt="Concurrency Test" width="800"/>
 </div>
@@ -97,26 +78,36 @@ Conducted using Python and SQL in the `app/` and `sql/` directories. We extracte
 
 ## 📈 Business Intelligence & EDA Charts
 
-Using our massive Kaggle dataset, we ran Exploratory Data Analysis (EDA) with Pandas and Seaborn.
+Using our massive Kaggle dataset, we ran Exploratory Data Analysis (EDA) with Pandas and Seaborn across key performance metrics:
 
-### Revenue by Room Type
+### Total Revenue by Hotel Property
+*Diani Ocean Suites leads revenue generation at $43,060, followed by Maasai Mara Safari Lodge ($36,000), Mombasa Beach Resort ($33,175), and Nairobi City Hotel ($22,338).*
 <div align="center">
-  <img src="docs/visualizations/revenue_by_room_type.png" alt="Revenue by Room Type" width="700"/>
+  <img src="docs/visualizations/revenue_by_property.png" alt="Total Revenue by Hotel Property" width="700"/>
 </div>
 
-### Seasonal Revenue Trends
+### Revenue Distribution by Room Type
+*Private Safari Villas and Royal Penthouses yield the highest median revenue per booking, while Standard Garden View and Deluxe Ocean View provide steady baseline volume.*
 <div align="center">
-  <img src="docs/visualizations/seasonal_trends.png" alt="Seasonal Trends" width="700"/>
+  <img src="docs/visualizations/revenue_by_room_type.png" alt="Revenue Distribution by Room Type" width="700"/>
+</div>
+
+### Seasonal Revenue Trends by Month
+*Revenue peaks sharply during the Q4 holiday season (November–December) alongside a secondary spring peak in March–April.*
+<div align="center">
+  <img src="docs/visualizations/seasonal_trends.png" alt="Seasonal Revenue Trends by Month" width="700"/>
+</div>
+
+### Average Length of Stay by VIP Tier
+*Diamond-tier guests record the longest average stay at ~8 days, nearly doubling the ~4-day average of Standard and Silver guests.*
+<div align="center">
+  <img src="docs/visualizations/vip_length_of_stay.png" alt="Average Length of Stay by VIP Tier" width="700"/>
 </div>
 
 ### Reservation Status Breakdown
+*63.6% of reservations are completed and 27.3% remain confirmed, maintaining a low combined cancellation and no-show rate of 9.0%.*
 <div align="center">
-  <img src="docs/visualizations/booking_status.png" alt="Booking Status" width="500"/>
-</div>
-
-### VIP Status vs. Average Length of Stay
-<div align="center">
-  <img src="docs/visualizations/vip_length_of_stay.png" alt="VIP Length of Stay" width="700"/>
+  <img src="docs/visualizations/booking_status.png" alt="Reservation Status Breakdown" width="500"/>
 </div>
 
 ---
@@ -171,7 +162,7 @@ To demonstrate mastery of advanced database concepts, the system evolves continu
 ### 2. Application Setup
 ```bash
 # Clone the repository
-git clone https://github.com/Mohammed-Abdi-Farhan/Hotel-Reservation-System.git
+git clone [https://github.com/Mohammed-Abdi-Farhan/Hotel-Reservation-System.git](https://github.com/Mohammed-Abdi-Farhan/Hotel-Reservation-System.git)
 cd Hotel-Reservation-System
 
 # Create and activate virtual environment
