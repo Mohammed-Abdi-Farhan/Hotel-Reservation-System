@@ -1,4 +1,4 @@
-from app.db_config import get_db_connection
+from db_config import get_db_connection
 from psycopg2 import errors
 
 def search_available_rooms(property_id, start_date, end_date):
