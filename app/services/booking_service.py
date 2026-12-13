@@ -1,3 +1,9 @@
+import sys
+import os
+
+# Add the parent directory (app folder) to the Python path
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from db_config import get_db_connection
 from psycopg2 import errors
 
@@ -51,7 +57,7 @@ def make_booking(email, prop_id, room_number, check_in, check_out, amount):
         conn.close()
 
 def get_revenue_analytics():
-    """Business logic for OLAP analytics."""
+    """Business logic for OLAP analytics (Week 14)."""
     conn = get_db_connection()
     if not conn: return []
     cur = conn.cursor()
@@ -71,5 +77,61 @@ def get_revenue_analytics():
         print(f"Error: {e}")
         return []
     finally: 
+        cur.close()
+        conn.close()
+
+# =========================================================================
+# NEW MILESTONE 6 ADDITIONS
+# =========================================================================
+
+def get_top_rooms():
+    """Fetches the Top 5 Room Types by Revenue (Week 14 Analytics)"""
+    conn = get_db_connection()
+    if not conn: return []
+    cur = conn.cursor()
+    query = """
+        SELECT rt.name AS room_type, SUM(f.revenue) AS total_revenue
+        FROM Fact_Booking f
+        JOIN Room r ON r.room_id = f.room_id
+        JOIN RoomType rt ON rt.type_id = r.type_id
+        GROUP BY rt.name
+        ORDER BY SUM(f.revenue) DESC
+        LIMIT 5;
+    """
+    try:
+        cur.execute(query)
+        rows = cur.fetchall()
+        # Convert the rows into a JSON-friendly dictionary list
+        return [{"room_type": row[0], "total_revenue": float(row[1])} for row in rows]
+    except Exception as e:
+        print(f"Error: {e}")
+        return []
+    finally:
+        cur.close()
+        conn.close()
+
+def get_xml_analytics():
+    """Fetches revenue per branch as XML (Week 8 Semi-Structured Data)"""
+    conn = get_db_connection()
+    if not conn: return "<error>Database connection failed</error>"
+    cur = conn.cursor()
+    # PostgreSQL's built-in function to convert a query directly to XML
+    query = """
+        SELECT query_to_xml(
+            'SELECT p.name AS branch, SUM(f.revenue) AS total_revenue 
+             FROM Fact_Booking f 
+             JOIN Property p ON p.property_id = f.property_id 
+             GROUP BY p.name', 
+            true, false, ''
+        );
+    """
+    try:
+        cur.execute(query)
+        xml_data = cur.fetchone()[0]
+        return xml_data
+    except Exception as e:
+        print(f"Error: {e}")
+        return f"<error>{str(e)}</error>"
+    finally:
         cur.close()
         conn.close()

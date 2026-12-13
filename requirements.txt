@@ -1,9 +1,24 @@
-psycopg2-binary
-pytest
-sqlalchemy
-pandas
-matplotlib
-seaborn
-jupyter
-fastapi
-uvicorn
+import os
+import psycopg2
+from dotenv import load_dotenv
+from tabulate import tabulate
+
+# This finds the exact directory where db_inspector.py lives
+script_dir = os.path.dirname(os.path.abspath(__file__))
+
+# Look for .env in the parent directory (root) and the current directory (app)
+load_dotenv(os.path.join(script_dir, '..', '.env'))
+load_dotenv(os.path.join(script_dir, '.env'))
+
+def get_connection():
+    # If the .env still isn't loading, we print the variables to debug
+    print(f"DEBUG: Connecting to {os.getenv('DB_NAME')} as {os.getenv('DB_USER')} on {os.getenv('DB_HOST')}")
+    
+    return psycopg2.connect(
+        dbname=os.getenv("DB_NAME", "hotel_enterprise"),
+        user=os.getenv("DB_USER", "postgres"),
+        password=os.getenv("postgres"), # This must not be empty!
+        host=os.getenv("DB_HOST", "localhost"),
+        port=os.getenv("DB_PORT", "5432")
+    )
+# ... (keep the rest of the script exactly the same) ...
